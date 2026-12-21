@@ -59,7 +59,7 @@ flowchart LR
   разные сущности; проверка прав выполняется на сервере, а не только в UI.
 - **Real-time доска.** Excalidraw + WebSocket-комнаты; отдельно пришлось
   разбираться с синхронизацией удалений и эхом сцены — см.
-  [кейс по reconcile](https://github.com/nobody-fullstack/excalidraw-tombstone-case).
+  [кейс по reconcile](https://codeberg.org/nobody-fullstack/excalidraw-tombstone-case).
 - **Видео.** LiveKit с TURN для нестабильных сетей; комнаты создаются под урок.
 - **Отчёты.** PDF и Excel генерируются на сервере, отдаются по подписанной
   ссылке; родитель не получает доступ к чужим работам.
@@ -70,6 +70,24 @@ flowchart LR
 Полный цикл: проектирование схемы БД и API, backend на FastAPI, очереди
 Celery, интеграция OCR-пайплайна, frontend на Next.js/React, вёрстка кабинетов,
 интеграция LiveKit и интерактивной доски, деплой и сопровождение.
+
+## Проверяемые доказательства OCR
+
+Модель распознавания символов вынесена в отдельный публичный репозиторий,
+поэтому её качество можно проверить независимо от закрытого кода платформы:
+
+- [Живое демо в браузере](https://nobody3301-handwriting-demo.static.hf.space/index.html) —
+  41 класс, ONNX Runtime Web, изображение не отправляется на сервер.
+- [Методика, метрики и ограничения](https://nobody-fullstack.codeberg.page/handwriting.html) —
+  99.98% top-1 на обучающем прогоне, 99.88% на контрольной выборке 820
+  изображений, аудит датасета и честные оговорки.
+- [Model card](https://huggingface.co/Nobody3301/handwriting-uppercase-cnn) и
+  [dataset card](https://huggingface.co/datasets/Nobody3301/handwriting-uppercase).
+- [Exam Form Reader](https://codeberg.org/nobody-fullstack/form-reader) —
+  референсный пайплайн: детекция клеток, классификация символа и контекстное
+  разрешение `С10В0` → `СЛОВО`.
+- [Код, веса и полный датасет](https://codeberg.org/nobody-fullstack/handwriting-ai/releases/tag/v1.0.0).
+- [Короткая версия доказательств для партнёров и публикаций](MODEL_PROOF.md).
 
 ## Демо
 
